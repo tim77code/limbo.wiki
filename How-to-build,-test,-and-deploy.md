@@ -23,6 +23,8 @@ In addition, you'll need to set the following environment variables:
 
 All build and test (and deploy) operations are performed by running `make` against the targets defined herein.  These targets, in turn, use Docker to perform all actions.  By performing all actions in Docker, we minimize the system requirements on your dev machine (all you need is Make and Docker), and also we ensure that the build and test environment on your development machine agrees with the build and test environment in our continuous integration and deployment system.
 
+(Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add and fix the upstream file rather than completely change it.)
+
 ## Build
 
 To build Limbo, you simply run

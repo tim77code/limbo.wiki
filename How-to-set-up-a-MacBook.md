@@ -1,2 +1,2 @@
-$ brew cask install docker
-$ brew install docker
+* $ brew cask install docker
+* $ brew install docker

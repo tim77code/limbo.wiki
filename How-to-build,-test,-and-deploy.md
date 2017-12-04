@@ -45,7 +45,7 @@ make docker_test
 
 ## Run locally
 
-You can run your Limbo chatbot locally, which facilitates _ad hoc_ testing.  To do so, you'll have to define the environment variables listed above.  Once you've done that, to run your chatbox in the production Slack team, type:
+You can run your Limbo chatbot locally, which facilitates _ad hoc_ testing.  To do so, you'll have to define the environment variables listed above.  Once you've done that, to run your chatbot in the production Slack team, type:
 
 ```
 export SLACK_TOKEN=$MASTER_SLACK_TOKEN make docker_run

@@ -12,18 +12,29 @@ To build, test, and deploy Limbo as documented on this Wiki page, you will need 
 
 In addition, you'll need to set the following environment variables:
 
-* `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: AWS credentials for the 6.S188 account (HOW TO OBTAIN?)
+* `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: your AWS credentials for the 6.S188 account (HOW TO OBTAIN?)
 * `MASTER_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "production" Slack team ([`tim77`](https://tim77.slack.com/))
 * `WIP_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "dev and test" Slack team ([`tim77wip`](https://tim77wip.slack.com/))
 
-(TODO: point to forthcoming document on how to obtain these things.)
+(TODO: point to forthcoming on-boarding document on how to obtain these things.)
+
+
+# Forking the project
+
+We expect that each student will create a Github fork of the `tim77code/limbo` repo and will be working out of their own fork.  In your fork of the project, at the top of the `Makefile`, you need change the definition of `BOTNAME` to be the name of your Chatbot.  `BOTNAME` is defined at the top line, which reads:
+
+```
+export BOTNAME := limbo-travisci
+```
+
+Replace `limbo-travisci` with the name of your Chatbot, which should be `limbo-YOURUSERNAME`.  (TODO: This section probably belongs in the on-boarding document.)
 
 
 # Build and test on your dev machine
 
 All build and test (and deploy) operations are performed by running `make` against the targets defined herein.  These targets, in turn, use Docker to perform all actions.  By performing all actions in Docker, we minimize the system requirements on your dev machine (all you need is Make and Docker), and also we ensure that the build and test environment on your development machine agrees with the build and test environment in our continuous integration and deployment system.
 
-(Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add and fix the upstream file rather than completely change it.)
+(Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add to the upstream file rather than completely change it.)
 
 ## Build
 
@@ -61,21 +72,38 @@ If your 'bot appears in your Slack client, it's running successfully.  (If you d
 
 `make docker_run` does not detach the container from your shell process, so the shell will wait for the process to end.  You can hit control-C to kill the container when you're done with your _ad hoc_ testing.  If you detach the process into the background, you can kill it by typing `make docker_stop` (but look at the logic of that command closely if you have multiple Docker containers running at the same time to make sure it doesn't kill a container you don't want killed).
 
+## Run in ECS
+
+Our Chatbots are intended to be reliable, always-on services.  As such, while it's convenient to test them from our local machines, they need to be pushed to the cloud to be available 24x7.
+
+For 6.S188, we're using [AWS Elastic Container Service](https://aws.amazon.com/ecs/) (ECS) to host our Chatbots.  Our `Makefile` contains targets you can use to start, update, and stop your Chatbot in ECS.  These targets require that the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` are defined in your environment.
+
+As a pre-condition to running your 'bot in ECS, you need to create a repository in our Docker Registry to hold your 'bot's images.  You do this by running `make ecr_repo`.
+
+Once that repository has been created, you can run
+
+```
+make ecs_start
+```
+
+to start your 'bot.  This target does nothing unless your current git branch ends with either `master` or `wip` (this target does nothing on other branches).  If you run `make ecs_start` on a branch that ends with `master`, it will publish your `tim77/limbo:latest` image as `tim77/YOURBOTNAME:master` in ECR.  It will then start your Chatbot in ECS, using `MASTER_SLACK_TOKEN`, under the service name `YOURBOTNAME-master`.  Because `MASTER_SLACK_TOKEN` is used, the 'bot should appear in the `tim77` team (i.e., the production team).
+
+For branches that end with `wip`, `make ecs_start` performs a similar push and deploy, except the Docker image is published as `tim77/YOURBOTNAME:wip` in ECR, the service is named `YOURBOTNAME-wip` in ECS, and the `WIP_SLACK_TOKEN` is used, meaning the 'bot should appear in the `tim77wip` team (i.e., the dev and test team).  The `wip` feature allows you to test your code in a very production-like environment before pushing it to production.  (The `wip` feature is particular valuable for testing any changes to the deployment automation.)
+
+Finally, run
+
+```
+make ecs_update
+make ecs_stop
+```
+
+to update and stop your 'bot, respectively.  Note that the same branch-based logic applies: these commands will update or stop the "master"/production 'bot when performed on a branch whose name ends with `master`, will update or stop the "wip"/dev-and-test 'bot on a branch ending with `wip`, and do nothing on other branches.
+
 
 # Continuous Integration and Deployment
 
 6.S188 uses [Travis CI](https://travis-ci.org/) for Continuous Integration and Deployment.  You'll need to give configure Github and Travis so that Travis starts building your 'bot (TODO: create instructions and insert pointer.  Be sure to add explanation about .org vs .com).
 
-Once Travis is configured, every time you push code to your repo or issue a pull request, Travis will checkout the impacted branch and do `make docker_build` followed by `make docker_test`.
+Continuous integration: Once Travis is configured, every time you push code to your repo or issue a pull request, Travis will checkout the impacted branch and do `make docker_build` followed by `make docker_test`.
 
-Everytime you push code into a branch that ends with `master`, Travis will not only build and test the Docker image, it will also push that image to the classes Docker registry ([AWS Elastic Container Registry](https://aws.amazon.com/ecr/)), and will (re)deploy your chatbot at Amazon configured to talk with the production Slack team.  The Docker image will be tagged as `tim77/YOURBOTNAME:master` in ECR.  Your service will be named `YOURBOTNAME-master` in ECS.
-
-For branches that end with `wip`, a similar push and deploy is done, except for the dev and test team rather than the production team.  The `wip` feature allows you to test your code in a very production-like environment before pushing it to production.  The `wip` feature is particular valuable for testing any changes to the deployment automation.
-
-## Killing your AWS Slackbot instance
-
-Our Slackbots are intended to be running 24x7.  Therefore, once Travis deploys your Slackbot, nothing is done automatically to kill it.  (If you push a change to a `wip` or `master` branch and the corresponding chatbot is still running, our deployment automation will update the service while it's running.)  If you'd like to kill your Slackbot, from your development machine, type
-
-```
-make ecs_stop
-```
+Continuous deployment: When you push code into a branch that ends with `master`, Travis will not only build and test the Docker image, it will also (assuming the image passed its tests) perform a `make ecs_update` to push that image to production and upgrade the running 'bot.  This push to production only happens if the 'bot is already running; if the bot is not running, then the image is built and tested but not pushed.  Similar for `wip` branches: if the wip 'bot is running, Travis update it when it sees a (successful) change to a branch named `wip`.

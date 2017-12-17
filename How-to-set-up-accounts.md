@@ -2,5 +2,10 @@ This document describes how to work with 6.S188 instructors to set up the accoun
 
 1. Give your email address (preferably @mit.edu) to an instructor.
 1. With an instructor, decide on a username for AWS, Slack, etc.
-1. Your instructor will create an Amazon Web Services (AWS) Identity and Access Management (IAM) account for you.  When the account is created, you will receive an email telling you how to log into your account.  Separately, your instructor will give you a password to use to [log into AWS](https://tim77-dev.signin.aws.amazon.com/console).
+1. AWS account:
+  * Your instructor will create an Amazon Web Services (AWS) Identity and Access Management (IAM) account for you.  When the account is created, you will receive an email telling you how to log into your account.  Separately, your instructor will give you a password to use to [log into AWS](https://tim77-dev.signin.aws.amazon.com/console).
+  * After you log into AWS for the first time, clice on "Services" and then "IAM."  You might need to enter "IAM" into the search box to find the service.
+  * Search IAM for your username, either by using the IAM search box or by clicking on Users and finding your username.
+  * Click on "Security Credentials" and "Create access key."  Save the "Access key ID" and "Secret access key" in a file on your laptop for subsequent configuration steps.
+
  

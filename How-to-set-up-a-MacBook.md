@@ -1,8 +1,8 @@
-This document describes how to set up a MacBook so that it can be used for limbo development and deployment.  It essentially provides the prerequisites for document titled [https://github.com/tim77code/limbo/wiki/How-to-build,-test,-and-deploy](How to build, test, and deploy).
+This document describes how to set up a MacBook so that it can be used for limbo development and deployment.  It essentially provides the prerequisites for document titled [How to build, test, and deploy](https://github.com/tim77code/limbo/wiki/How-to-build,-test,-and-deploy).
 
 ## Installing Docker
 
-* In your browser, open the [https://docs.docker.com/docker-for-mac/install/#download-docker-for-mac](Download Docker for Mac) web page and click on the "Get Docker for Mac (Stable)" box, which will download Docker.dmg.
+* In your browser, open the [Download Docker for Mac](https://docs.docker.com/docker-for-mac/install/#download-docker-for-mac) web page and click on the "Get Docker for Mac (Stable)" box, which will download Docker.dmg.
 * 
 
 ## Installing command-line developer tools (e.g. make)

@@ -63,20 +63,20 @@ To test the local build, run
 make docker_test
 ```
 
-[@rstata - what is the expected output?  how can you tell if the tests are successful?]s
+[@rstata - what is the expected output?  how can you tell if the tests are successful?]
 
 ## Run locally
 
 You can run your Limbo chatbot locally, which facilitates _ad hoc_ testing.  To do so, you'll have to define the environment variables listed above.  Once you've done that, to run your chatbot in the production Slack team, type:
 
 ```
-export SLACK_TOKEN=$MASTER_SLACK_TOKEN make docker_run
+SLACK_TOKEN=$MASTER_SLACK_TOKEN make docker_run
 ```
 
 To run in the dev and test team, type:
 
 ```
-export SLACK_TOKEN=$WIP_SLACK_TOKEN make docker_run
+SLACK_TOKEN=$WIP_SLACK_TOKEN make docker_run
 ```
 
 If your 'bot appears in your Slack client, it's running successfully.  (If you don't see it, make sure you're in the right team before concluding something went wrong.)  If your 'bot doesn't start correctly, type `docker ps -l` to get the name Docker assigned to it, and type `docker logs NAME` to see diagnostic output.  (The command `docker export -o FILE NAME` is also sometimes helpful for debugging.)

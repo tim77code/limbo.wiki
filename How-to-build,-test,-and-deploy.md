@@ -63,6 +63,8 @@ To test the local build, run
 make docker_test
 ```
 
+[@rstata - what is the expected output?  how can you tell if the tests are successful?]s
+
 ## Run locally
 
 You can run your Limbo chatbot locally, which facilitates _ad hoc_ testing.  To do so, you'll have to define the environment variables listed above.  Once you've done that, to run your chatbot in the production Slack team, type:

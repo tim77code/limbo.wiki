@@ -31,7 +31,7 @@ See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/Ho
 * Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
 * Switch into the repo directory: ```cd limbo-personal```
 * Add the class repo as the "upstream" of your local copy: ```git remote add upstream https://github.com/tim77code/limbo.git```
-* Modify the BOTNAME variable in Makefile to be limbo-<your username> instead of limbo-travisci
+* Modify the BOTNAME variable in Makefile to be ```limbo-<your username>``` instead of ```limbo-travisci```
 
 # Build and test on your dev machine
 

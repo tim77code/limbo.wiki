@@ -18,6 +18,12 @@ This document describes how to work with 6.S188 instructors to set up the accoun
 1. Slack
    * An instructor will send you email or a URL that will let you log into two Slack organizations: tim77 (our production account) and tim77wip (our development organization).
    * An instructor will provide you with Slack bot credentials for you to use with the two Slack organizations.
+1. Travis CI
+   * While you are logged into your GitHub account, go to the [Travis CI](https://travis-ci.org) website.
+   * Click on the "Sign Up" button and (if the permission that it is requesting are acceptable to you) hit the "Authorize travis-ci" button to authorize access from Travis CI to your GitHub account.  If the permissions are not acceptable to you, contact an instructor.
+   * Click on your username on the [Travis CI](https://travis-ci.org) website to go to your profile page.
+   * Enable access from Travis CI to your limbo repo by hitting the switch next to the name of the repo.
+
 
       
 

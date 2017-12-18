@@ -38,12 +38,3 @@ Otherwise, you will likely see this response: ```xcode-select: note: no develope
 You should also see a dialog box that says, 'The "make" command requires the command line developer tools.  Would you like to install the tools now?'  Click the "Install" button.  Then click on the license agreement "Agree" button.  Then, wait for the software installation process to complete.
 
 Try running ```make -v``` again.  If it works, say something like "Thanks, [rms](https://stallman.org/)" or "[GNU](https://www.gnu.org/gnu/gnu-history.en.html)'s Not Unix" and go to the next step.  Otherwise, ask for help from an instructor or another student.
-
-## Downloading the source code using git
-
-* Follow the [directions for setting up your github account](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts), if you haven't done so already.
-* Make a directory for the source code.  For example: ```cd ~ ; mkdir ~/src ; cd ~/src```
-* Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
-* Switch into the repo directory: ```cd limbo-personal```
-* Add the class repo as the "upstream" of your local copy: ```git remote add upstream https://github.com/tim77code/limbo.git```
-

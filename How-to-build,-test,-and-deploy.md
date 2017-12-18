@@ -22,7 +22,7 @@ You'll also need to set the following environment variables:
 
 Finally, you should have forked the Github `tim77code/limbo` repo and update the `BOTNAME` definition in `Makefile`, and configured Travis CI to build this fork.  (Travis will also need `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` all set as [repository variables](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings).)
 
-See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts) for instructions on how to obtain these credentials.
+See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts) for instructions on how to obtain these credentials.  Run the command ```source iap-secrets``` to set the appropriate variables in your shell environment.  We strongly advise that you do not cut-and-paste the lines verbatim into your shell, because the secrets may then be stored in your shell history file.
 
 # Downloading the source code using git
 

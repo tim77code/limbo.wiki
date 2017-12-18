@@ -16,14 +16,13 @@ To build, test, and deploy Limbo as documented on this Wiki page, you will need 
 
 You'll also need to set the following environment variables:
 
-* `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: your AWS credentials for the 6.S188 account.  (See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts).)
+* `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: your AWS credentials for the 6.S188 account.  
 * `MASTER_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "production" Slack team ([`tim77`](https://tim77.slack.com/))
 * `WIP_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "dev and test" Slack team ([`tim77wip`](https://tim77wip.slack.com/))
 
 Finally, you should have forked the Github `tim77code/limbo` repo and update the `BOTNAME` definition in `Makefile`, and configured Travis CI to build this fork.  (Travis will also need `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` all set as [repository variables](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings).)
 
-(TODO: point to forthcoming on-boarding document on how to obtain these things.)
-
+See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts) for instructions on how to obtain these credentials.
 
 # Build and test on your dev machine
 

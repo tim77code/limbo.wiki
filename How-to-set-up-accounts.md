@@ -18,6 +18,13 @@ This document describes how to work with 6.S188 instructors to set up the accoun
 1. Slack
    * An instructor will send you email or a URL that will let you log into two Slack organizations: tim77 (our production account) and tim77wip (our development organization).
    * An instructor will provide you with Slack bot credentials for you to use with the two Slack organizations.
+   * Add the credentials to the same file as you used for your AWS credentials.  It should now look something like this:
+      ```
+      export AWS_ACCESS_KEY_ID=AKIAJWEHIFHQHE76OCFA
+      export AWS_SECRET_ACCESS_KEY=+RPKZdocZxhv0Fq4ElDT3aNp0kwiZEE1nw0XBkVq
+      export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM
+      export WIP_SLACK_TOKEN=xoxb-283347280361-Br9QzxLCm283rWpgARnSYH8 
+      ```
 1. Travis CI
    * While you are logged into your GitHub account, go to the [Travis CI](https://travis-ci.org) website.
    * Click on the "Sign Up" button and (if the permission that it is requesting are acceptable to you) hit the "Authorize travis-ci" button to authorize access from Travis CI to your GitHub account.  If the permissions are not acceptable to you, contact an instructor.

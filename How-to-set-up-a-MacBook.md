@@ -41,6 +41,8 @@ Try running ```make -v``` again.  If it works, say something like "Thanks, [rms]
 
 ## Downloading the source code using git
 
-* $ git clone git@github.com:<git username>/limbo.git limbo-personal
-* $ git remote add upstream https://github.com/tim77code/limbo.git
+* Make a directory for the source code.  For example: ```cd ~ ; mkdir ~/src ; cd ~/src```
+* Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
+* Switch into the repo directory: ```cd limbo-personal```
+* Add the class repo as the "upstream" of your local copy: ```git remote add upstream https://github.com/tim77code/limbo.git```
 

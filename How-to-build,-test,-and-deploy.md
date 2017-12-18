@@ -108,6 +108,8 @@ make ecs_update
 make ecs_stop
 ```
 
+[@rstata - there does not seem to be an ecs_target in the Makefile on the master branch]
+
 to update and stop your 'bot, respectively.  Note that the same branch-based logic applies: these commands will update or stop the "master"/production 'bot when performed on a branch whose name ends with `master`, will update or stop the "wip"/dev-and-test 'bot on a branch ending with `wip`, and do nothing on other branches.
 
 

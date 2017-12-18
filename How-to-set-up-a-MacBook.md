@@ -1,6 +1,6 @@
 ## Welcome!
 
-This document describes how to set up a MacBook so that it can be used for limbo development and deployment.  It essentially provides the prerequisites for document titled [How to build, test, and deploy](https://github.com/tim77code/limbo/wiki/How-to-build,-test,-and-deploy).  See this document for a description of the intended audience for this document.
+This document describes how to set up a MacBook so that it can be used for limbo development and deployment.  It essentially provides the MacBook-specific prerequisites for document titled [How to build, test, and deploy](https://github.com/tim77code/limbo/wiki/How-to-build,-test,-and-deploy).  See the build/test/deploy document for a description of the intended audience for this document.  See the [account set-up](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts)  document for generic prerequisites.
 
 ## Installing Docker
 
@@ -41,6 +41,7 @@ Try running ```make -v``` again.  If it works, say something like "Thanks, [rms]
 
 ## Downloading the source code using git
 
+* Follow the [directions for setting up your github account](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts), if you haven't done so already.
 * Make a directory for the source code.  For example: ```cd ~ ; mkdir ~/src ; cd ~/src```
 * Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
 * Switch into the repo directory: ```cd limbo-personal```

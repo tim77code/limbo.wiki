@@ -18,8 +18,9 @@ This document describes how to work with 6.S188 instructors to set up the accoun
 1. Slack
    * An instructor will send you email or a URL that will let you log into two Slack organizations: tim77 (our production account) and tim77wip (our development organization).
    * An instructor will provide you with Slack bot credentials for you to use with the two Slack organizations.
-   * Add the credentials to the same file as you used for your AWS credentials.  It should now look something like this:
+   * Add the credentials to the same file as you used for your AWS credentials.  It should now look something like this if you name the file ```iap-secrets```:
       ```
+      $ cat iap-secrets
       export AWS_ACCESS_KEY_ID=AKIAJWEHIFHQHE76OCFA
       export AWS_SECRET_ACCESS_KEY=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
       export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM
@@ -30,9 +31,9 @@ This document describes how to work with 6.S188 instructors to set up the accoun
    * Click on the "Sign Up" button and (if the permission that it is requesting are acceptable to you) hit the "Authorize travis-ci" button to authorize access from Travis CI to your GitHub account.  If the permissions are not acceptable to you, contact an instructor.
    * Click on your username on the [Travis CI](https://travis-ci.org) website to go to your profile page.
    * Enable access from Travis CI to your limbo repo by hitting the switch next to the name of the repo.
-
-
-      
+   * Click on the name of your repo, which should be: ```<username>/limbo```
+   * Click on the "More Options" button on the upper right corner of the Travis CI repo page and then select "Settings."
+   * Enter the same environment variables listed in the ```iap-secrets``` file above in the "Environment Variables" section of the page.  For each variable, enter the variable name before the equal sign in the "Name" box, and enter the secret after the equal sign in the value box.  Ensure that the "Display value in build log" is set to OFF for all of your credentials.  (OFF is the default.). Then, hit the Add button.
 
 
  

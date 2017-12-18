@@ -44,7 +44,7 @@ All build and test (and deploy) operations are performed by running `make` again
 First, verify that you have modified the BOTNAME in the Makefile.  For example:
 ```
 $ grep -m 1 BOTNAME Makefile 
-export BOTNAME := limbo-<your username>
+export BOTNAME := limbo-<your username NOT travisci>
 ```
 
 To build Limbo, you simply run

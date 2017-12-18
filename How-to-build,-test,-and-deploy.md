@@ -24,6 +24,15 @@ Finally, you should have forked the Github `tim77code/limbo` repo and update the
 
 See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts) for instructions on how to obtain these credentials.
 
+# Downloading the source code using git
+
+* Follow the [directions for setting up your github account](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts), if you haven't done so already.
+* Make a directory for the source code.  For example: ```cd ~ ; mkdir ~/src ; cd ~/src```
+* Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
+* Switch into the repo directory: ```cd limbo-personal```
+* Add the class repo as the "upstream" of your local copy: ```git remote add upstream https://github.com/tim77code/limbo.git```
+* Modify the BOTNAME variable in Makefile to be limbo-<your username> instead of limbo-travisci
+
 # Build and test on your dev machine
 
 All build and test (and deploy) operations are performed by running `make` against the targets defined herein.  These targets, in turn, use Docker to perform all actions.  By performing all actions in Docker, we minimize the system requirements on your dev machine (all you need is Make and Docker), and also we ensure that the build and test environment on your development machine agrees with the build and test environment in our continuous integration and deployment system.

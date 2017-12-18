@@ -2,6 +2,10 @@
 
 This page describes how we intend students to build, test and deploy Limbo in the context of 6.S188, our IAP workshop on Site Reliability Engineering.  These instructions are specific to that class because our deployment scripts (in the `bin` directory) are hard-wired to the AWS account we've created to support the class.  If you are not in the workshop, you might be interested in how we've organized the build, test, and deploy procedures, but you will not be able to use them without modification.
 
+# Prerequisites
+
+1. Follow the generic [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts).
+1. Follow the [system-specific instructions for Macbooks](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts).  If you have a Windows laptop, please work with an instructor to create installation instructions similar to the MacBook instructions.
 
 # System requirements
 

@@ -36,6 +36,10 @@ ecs-cli down -c limbo --force
 
 # CloudWatch
 
-We created a Log Group called `Limbo` shared by all Chatbots.  Each Chatbot had its own stream within that group.  We used each Chatbot's "botname" as the `awslogs-stream-prefix` parameter to the [awslogs drive](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) to name these streams.
+We created a Log Group called `limbo` shared by all Chatbots:
+```
+aws logs create-log-group --log-group-name limbo --region us-east-1
+```
+Each Chatbot had its own stream within that group.  We used each Chatbot's "botname" as the `awslogs-stream-prefix` parameter to the [awslogs drive](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) to name these streams.
 
 We created a Dashboard for the class that contained vital metrics of the ECS cluster.

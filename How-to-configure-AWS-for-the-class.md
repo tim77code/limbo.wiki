@@ -14,7 +14,7 @@ We practiced some degree of least privilege, within what we could achieve using 
 
 To that end, we created a group `Students` and attached the following AWS-managed policies: `AmazonEC2ContainerRegistryFullAccess`, `CloudWatchFullAccess`, `AmazonEC2ContainerServiceFullAccess`, `IAMReadOnlyAccess`.  Each student was given an IAM account (with Console and API access) and was made a member of this group.
 
-For instructors, we created two IAM accounts, an "admin" account with full access to the account, and a "student" account which was a member of the `Students` group.  Since the AWS keys are visible in the ECS configuration state of a running Chatbot (see issue #22), it's particular important that instructors use their student account to deploy Chatbots.  (We also created a dummy student account (`tooler1`) which we used to test documentation.)
+For instructors, we created two IAM accounts, an "admin" account with full access to the account, and a "student" account which was a member of the `Students` group.  Since the AWS keys are visible in the ECS configuration state of a running Chatbot (see [issue #22](../issues/22), it's particular important that instructors use their student account to deploy Chatbots.  (We also created a dummy student account (`tooler1`) which we used to test documentation.)
 
 We created a user `Headless-travisci` in order to get access keys for our CI system.  This user has a slightly more restricted set of permissions than students (specifically: `AmazonEC2ContainerRegistryPowerUser`, `CloudWatchFullAccess`, `AmazonEC2ContainerServiceFullAccess`).
 

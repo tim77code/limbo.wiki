@@ -19,6 +19,7 @@ You'll also need to set the following environment variables:
 * `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: your AWS credentials for the 6.S188 account.  
 * `MASTER_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "production" Slack team ([`tim77`](https://tim77.slack.com/))
 * `WIP_SLACK_TOKEN`: Slack API token for your Slack Chatbot for the "dev and test" Slack team ([`tim77wip`](https://tim77wip.slack.com/))
+* `BOTNAME`: the name of your Chatbot, which by convention is `limbo-<your username>` (e.g., `limbo-rstata`).
 
 Finally, you should have forked the Github `tim77code/limbo` repo and update the `BOTNAME` definition in `Makefile`, and configured Travis CI to build this fork.  (Travis will also need `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` all set as [repository variables](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings).)
 
@@ -37,15 +38,11 @@ See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/Ho
 
 All build and test (and deploy) operations are performed by running `make` against the targets defined herein.  These targets, in turn, use Docker to perform all actions.  By performing all actions in Docker, we minimize the system requirements on your dev machine (all you need is Make and Docker), and also we ensure that the build and test environment on your development machine agrees with the build and test environment in our continuous integration and deployment system.
 
-(Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add to the upstream file rather than completely change it.)
+Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add to the upstream file rather than completely change it.
+
+Before running the targets below, make sure to set the environment variables mentioned above.
 
 ## Build
-
-First, verify that you have modified the BOTNAME in the Makefile.  For example:
-```
-$ grep -m 1 BOTNAME Makefile 
-export BOTNAME := limbo-<your username NOT travisci>
-```
 
 To build Limbo, you simply run
 

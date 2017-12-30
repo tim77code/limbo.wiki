@@ -29,11 +29,22 @@ See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/Ho
 # Downloading the source code using git
 
 * Follow the [directions for setting up your github account](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts), if you haven't done so already.
-* Make a directory for the source code.  For example: ```cd ~ ; mkdir ~/src ; cd ~/src```
-* Get a local copy of your limbo repo: ```git clone git@github.com:<git username>/limbo.git limbo-personal```
-* Switch into the repo directory: ```cd limbo-personal```
-* Add the class repo as the "upstream" of your local copy: ```git remote add upstream https://github.com/tim77code/limbo.git```
-* Modify the BOTNAME variable in Makefile to be ```limbo-<your username>``` instead of ```limbo-travisci```
+* Make a directory for the source code.  For example:
+
+    ```cd ~ ; mkdir ~/src ; cd ~/src```
+
+* Get a local copy of your limbo repo:
+
+    ```git clone git@github.com:<git username>/limbo.git limbo-personal```
+
+* Switch into the repo directory:
+
+    ```cd limbo-personal```
+
+* Add the class repo as the "upstream" of your local copy:
+
+    ```git remote add upstream https://github.com/tim77code/limbo.git```
+
 
 # Build and test on your dev machine
 
@@ -87,7 +98,11 @@ Our Chatbots are intended to be reliable, always-on services.  As such, while it
 
 For 6.S188, we're using [AWS Elastic Container Service](https://aws.amazon.com/ecs/) (ECS) to host our Chatbots.  Our `Makefile` contains targets you can use to start, update, and stop your Chatbot in ECS.  These targets require that the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` are defined in your environment.
 
-As a pre-condition to running your 'bot in ECS, you need to create a repository in our Docker Registry to hold your 'bot's images.  You do this by running `make ecr_repo`.
+As a pre-condition to running your 'bot in ECS, you need to create a repository in our Docker Registry to hold your 'bot's images.  You do this by running:
+
+```
+make ecr_repo
+```
 
 Once that repository has been created, you can run
 

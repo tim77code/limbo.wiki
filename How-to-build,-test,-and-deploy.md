@@ -11,6 +11,7 @@ This page describes how we intend students to build, test and deploy Limbo in th
 
 To build, test, and deploy Limbo as documented on this Wiki page, you will need the following on your development machine:
 
+* Git
 * Gnumake
 * Docker version 17.09
 

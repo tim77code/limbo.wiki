@@ -5,7 +5,7 @@ This page describes how we intend students to build, test and deploy Limbo in th
 # Prerequisites
 
 1. Follow the generic [account set-up instructions](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts).
-1. Follow the [system-specific instructions for Macbooks](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts).  If you have a Windows laptop, please work with an instructor to create installation instructions similar to the MacBook instructions.
+1. Follow the [system-specific instructions for Macbooks](https://github.com/tim77code/limbo/wiki/How-to-set-up-a-MacBook).  If you have a Windows laptop, please work with an instructor to create installation instructions similar to the MacBook instructions.
 
 # System requirements
 
@@ -31,7 +31,7 @@ See the [account set-up instructions](https://github.com/tim77code/limbo/wiki/Ho
 * Follow the [directions for setting up your github account](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts), if you haven't done so already.
 * Make a directory for the source code.  For example:
 
-    ```cd ~ ; mkdir ~/src ; cd ~/src```
+    ```mkdir ~/src ; cd ~/src```
 
 * Get a local copy of your limbo repo:
 
@@ -72,7 +72,12 @@ To test the local build, run
 make docker_test
 ```
 
-[@rstata - what is the expected output?  how can you tell if the tests are successful?]
+This command generates progress about the test files and test cases it's running.  When testing is done, it prints a test-coverage reports and then a concluding line that looks like this:
+
+```
+========================== 67 passed in 18.03 seconds ==========================
+```
+
 
 ## Run locally
 
@@ -96,7 +101,7 @@ If your 'bot appears in your Slack client, it's running successfully.  (If you d
 
 Our Chatbots are intended to be reliable, always-on services.  As such, while it's convenient to test them from our local machines, they need to be pushed to the cloud to be available 24x7.
 
-For 6.S188, we're using [AWS Elastic Container Service](https://aws.amazon.com/ecs/) (ECS) to host our Chatbots.  Our `Makefile` contains targets you can use to start, update, and stop your Chatbot in ECS.  These targets require that the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` are defined in your environment.
+For 6.S188, we're using [AWS Elastic Container Service](https://aws.amazon.com/ecs/) (ECS) to host our Chatbots.  Our `Makefile` contains targets you can use to start, update, and stop your Chatbot in ECS.  These targets require that the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `BOTNAME`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` are defined in your environment.
 
 As a pre-condition to running your 'bot in ECS, you need to create a repository in our Docker Registry to hold your 'bot's images.  You do this by running:
 
@@ -110,9 +115,9 @@ Once that repository has been created, you can run
 make ecs_start
 ```
 
-to start your 'bot.  This target does nothing unless your current git branch ends with either `master` or `wip` (this target does nothing on other branches).  If you run `make ecs_start` on a branch that ends with `master`, it will publish your `tim77/limbo:latest` image as `tim77/YOURBOTNAME:master` in ECR.  It will then start your Chatbot in ECS, using `MASTER_SLACK_TOKEN`, under the service name `YOURBOTNAME-master`.  Because `MASTER_SLACK_TOKEN` is used, the 'bot should appear in the `tim77` team (i.e., the production team).
+to start your 'bot.  This target does nothing unless your current git branch ends with either `master` or `wip` (this target does nothing on other branches).  If you run `make ecs_start` on a branch that ends with `master`, it will publish your local `tim77/limbo:latest` image as `tim77/<BOTNAME>:master` in ECR.  It will then start your Chatbot in ECS (under the service name `<BOTNAME>-master`), using `MASTER_SLACK_TOKEN`.  Because `MASTER_SLACK_TOKEN` is used, the 'bot should appear in the `tim77` Slack team (i.e., the production team).
 
-For branches that end with `wip`, `make ecs_start` performs a similar push and deploy, except the Docker image is published as `tim77/YOURBOTNAME:wip` in ECR, the service is named `YOURBOTNAME-wip` in ECS, and the `WIP_SLACK_TOKEN` is used, meaning the 'bot should appear in the `tim77wip` team (i.e., the dev and test team).  The `wip` feature allows you to test your code in a very production-like environment before pushing it to production.  (The `wip` feature is particular valuable for testing any changes to the deployment automation.)
+For branches that end with `wip`, `make ecs_start` performs a similar push and deploy, except the Docker image is published as `tim77/<BOTNAME>:wip` in ECR, the service is named `<BOTNAME>-wip` in ECS, and the `WIP_SLACK_TOKEN` is used, meaning the 'bot should appear in the `tim77wip` team (i.e., the dev and test team).  The `wip` feature allows you to test your code in a very production-like environment before pushing it to production.  (The `wip` feature is particular valuable for testing any changes to the deployment automation.)
 
 Finally, run
 
@@ -121,15 +126,13 @@ make ecs_update
 make ecs_stop
 ```
 
-[@rstata - there does not seem to be an ecs_target in the Makefile on the master branch]
-
 to update and stop your 'bot, respectively.  Note that the same branch-based logic applies: these commands will update or stop the "master"/production 'bot when performed on a branch whose name ends with `master`, will update or stop the "wip"/dev-and-test 'bot on a branch ending with `wip`, and do nothing on other branches.
 
 
 # Continuous Integration and Deployment
 
-6.S188 uses [Travis CI](https://travis-ci.org/) for Continuous Integration and Deployment.  You'll need to give configure Github and Travis so that Travis starts building your 'bot (TODO: create instructions and insert pointer.  Be sure to add explanation about .org vs .com).
+6.S188 uses [Travis CI](https://travis-ci.org/) for Continuous Integration and Deployment.  You'll need to give configure Github and Travis so that Travis starts building your 'bot (see [How to set up accounts](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts)).
 
-Continuous integration: Once Travis is configured, every time you push code to your repo or issue a pull request, Travis will checkout the impacted branch and do `make docker_build` followed by `make docker_test`.
+*Continuous integration:* Once Travis is configured, every time you push code to your repo or issue a pull request, Travis will checkout the impacted branch and do `make docker_build` followed by `make docker_test`.
 
-Continuous deployment: When you push code into a branch that ends with `master`, Travis will not only build and test the Docker image, it will also (assuming the image passed its tests) perform a `make ecs_update` to push that image to production and upgrade the running 'bot.  This push to production only happens if the 'bot is already running; if the bot is not running, then the image is built and tested but not pushed.  Similar for `wip` branches: if the wip 'bot is running, Travis updates it when it sees a (successful) change to a branch named `wip`.
+*Continuous deployment:* When you push code into a branch that ends with `master`, Travis will not only build and test the Docker image, it will also (assuming the image passed its tests) perform a `make ecs_update` to push that image to production and upgrade the running 'bot.  This push to production only happens if the 'bot is already running; if the bot is not running, then the image is built and tested but not pushed.  Similar for `wip` branches: if the wip 'bot is running, Travis updates it when it sees a (successful) change to a branch named `wip`.

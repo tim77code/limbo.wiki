@@ -20,9 +20,9 @@ Our first order of on-boarding business is to get everyone started with Slack, s
 
    * An instructor will send you email or a URL that will let you log into tim77, the Slack organization we created for this course.
    * An instructor will provide you with Slackbot credentials which will allow your Limbo-based Slackbot to use the Slackbot API to interact with this Slack organization.
-   * Save these credentials in a file called `iap-secrets` on your laptop for subsequent configuration steps.  The file should look something like this:
+   * Save these credentials in a file called `iap-secrets` on your laptop for subsequent configuration steps.  The file should look something like this (the `export` part is important):
       ```
-      $ cat iap-secrets
+      $ cat <some_path>/iap-secrets
       export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM
       ```
 
@@ -42,22 +42,32 @@ At this point you'll need to configure your laptop with the development tools ne
 
 # Clone `tim77code/limbo`
 
-The next step is to create a local clone of the fork of Limbo you made earlier.  To do this, you will need the address of your fork.  The following screenshot indicates where you can find that address:
+The next step is to create a local clone of the fork of Limbo you made earlier.  First, make a directory for the source code if you don't have one.  For example:
+
+    ```mkdir ~/src ; cd ~/src```
+
+Next, you need to find the address of your fork.  The following screenshot indicates where you can find that address:
 
 ![](images/github-clone-limbo.png)
 
-Note we suggest using SSH rather than HTTPS addresses, but that's your call.  Use that address to create a clone using the Git command line tool:
+(Make sure the repository indicated by the red arrow above is _your_ fork of `tim77code/limbo`.)  We suggest using SSH rather than HTTPS addresses, but that's your call.  Use the address indicated by the pull-down to create a clone using the Git command line tool:
 
-```
-git clone git@github.com:rstata-verticloud/limbo.git
-```
+    ```git clone git@github.com:<git-username>/limbo.git limbo-personal```
 
-where the address given above should be replaced with the address of your fork.
+Once you create this local clone, change your working directory to be the root of the resulting directory:
 
-Once you create this local clone, change your working directory to be the root of the resulting directory.  The rest of these instructions assume that this is your working directory.
+    ```cd limbo-personal```
+
+The rest of these instructions assume that this directory is your working directory.  Finally, we suggest that you add the class repo as the "upstream" of your local copy:
+
+    ```git remote add upstream https://github.com/tim77code/limbo.git```
+
+
 
 
 # Build and test Limbo
+
+At this point you're ready to locally build and test your fork of Limbo.  We've created a number of `make` targets to simplify the procedure for you (see [this document](How-to-build,-test,-and-deploy) for more info).  To build
 
 # Run Limbo locally
 
@@ -68,7 +78,7 @@ Once you create this local clone, change your working directory to be the root o
    * Search IAM for your username, either by using the IAM search box or by clicking on Users and finding your username.
    * Click on "Security Credentials" and "Create access key."  Add the credentials to the same file `iap-secrets` file you used for your AWS credentials.  It should now look something like this:
       ```
-      $ cat iap-secrets
+      $ cat <some_path>/iap-secrets
       export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM
       export WIP_SLACK_TOKEN=xoxb-283347280361-Br9QzxLCm283rWpgARnSYH8 
       export AWS_ACCESS_KEY_ID=AKIAJWEHIFHQHE76OCFA

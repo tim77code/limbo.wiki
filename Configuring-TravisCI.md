@@ -23,15 +23,17 @@ In the upper-right corner, click "Sign in with GitHub."  If you're already logge
 
 # Give Travis the GitHub permissions needed to pull code to run builds
 
-When you log into Travis for the first time, you are taken to GitHub and asked to allow Travis to checkout repositories and to set Web hooks to be notified of events like new commits or pull requests.  GitHub asks your permission to allow such access in the following page:
+When you log into Travis for the first time, you are taken to the following GitHub page:
 
 ![](images/travis-github-authorize.png)
 
-The arrow is there to emphasize that this is a GitHub page, not a Travis page.  You're telling GitHub to give Travis permission to access your repository.  You give that permission by clicking "Authorize travis-ci."  When you do that, you are brought back to your Travis home page:
+The arrow is there to emphasize that this is a GitHub page, not a Travis page.  In going to this page, Travis has asked GitHub for privileges to checkout repositories, set Webhooks for event notifications, and for other permissions.  GitHub, in turn, is asking your permission to grant those privileges in the page above.  You give that permission by clicking "Authorize travis-ci."  When you do that, you are brought back to your Travis home page:
 
 ![](images/travis-profile-link.png)
 
-Along the left will be all the public repositories you have in your account (the user in this case has only two).  You now have to enable builds for your Limbo directory.  To do that, you need to go to your profile page, which you can do by clicking your user name (circled in red in the above screen shot).
+Along the left will be all the public repositories you have in your account (the user in this case has only two).  
+
+The next step is to enable builds for your Limbo directory.  To do that, you need to go to your profile page, which you can do by clicking your user name (circled in red in the above screen shot).
 
 
 # Enable builds for your fork of Limbo
@@ -44,12 +46,12 @@ For each of your repositories, you'll see a "light switch" indicating whether or
 
 ![](images/travis-goto-settings.png)
 
-Once builds are enabled, you need to configure the environment for the build.  You do this by clicking on the "gear" next to the switch for the Limbo directory (circled in red above).
+Once builds are enabled, you need to configure the environment for the build.  You do this on the settings page for the Limbo repository, which you can get to by clicking the "gear" circled in red.
 
 
 # Setup the environment variables needed to run the build
 
-The settings page for a repository looks something like this:
+The settings page for your Limbo repository looks something like this:
 
 ![](images/travis-settings-page.png)
 
@@ -57,7 +59,7 @@ The red arrow points to where you need to enter the environment variables for yo
 
 ![](images/travis-settings-set.png)
 
-You are now ready to trigger a build.  To do that, go to the homepage for the Limbo project, which you can do by clicking the link circled in red in the above screen shot.
+You are now ready to trigger a build.  To do that, go to the homepage for the Limbo project, which you can do by clicking the link circled in red at the top of the above screen shot.
 
 # Trigger an initial build to make sure everything is working
 
@@ -77,15 +79,17 @@ Over time, the build should finish successfully and turn "green."  At this point
 
 ![](images/travis-success.png)
 
-If the build fails, make sure that you have created the ECR Repository for your Docker image.  Also, look carefully for a line above 5-6 up from the bottom that says the following:
+If the build fails, make sure that you have created the ECR Repository for your Docker image.  Also, make sure that your environment variables were entered correctly.
+
+
+# Trigger a build by pushing changes
+
+Now that Travis is running, you will trigger a build every time you push a change to GitHub.  You should experiment with this capability.  Also, our build scripts are designed such that, if you push to a branch whose name ends with `-master`, Travis will update the ECS _production_ service for your Chatbot.  If you push to a branch whose name ends with `-wip`, Travis will update the ECS _work-in-progress_ service for your Chatbot.  If you push to branches whose name ends with neither `-master` or `-wip`, then travis will build and test your code, but it will not deploy it.
+
+Look carefully for a line above 5-6 up from the bottom of the build log that says the following:
 
 ```
 Service not running, so not pushing an update.
 ```
 
-Travis will not start a Limbo chatbot in ECS, it will only update one if it's already running.  If you see the message above, this means your bot was not running so it wasn't updated.  To get your bot running, you need to manually type `make ecs_start` from your command line (from either a branch named *`-master` or *`-wip` depending on whether you want to start the production or work-in-progress instance of your chatbot).
-
-
-# Trigger a build by pushing changes
-
-Now that Travis is running, you will trigger a build every time you push a change to GitHub.  You should experiment with this capability.  Also, our build scripts are designed such that, if you push to a branch whose name ends with `-master`, Travis will update the ECS _production_ service for your Chatbot.  If you push to a branch whose name ends with `-wip`, Travis will update the ECS _work-in-progress_ service for your Chatbot.  If you push to branches whose name ends with neither `-master` or `-wip`, then travis will build and test your code, but it will not deploy it.  (Also, as mentioned above, Travis will not start a chatbot that's not running, it will only update a running instance.)
+(An example can be found [here](https://travis-ci.org/tim77code/limbo/builds/324906392).)  Our Travis deployment script will  not _start_ a Limbo chatbot in ECS, it will only _update_ one if it's already running.  If you see the message above on a branch named `-master` or `-wip`, this means your bot was not running when Travis was ready to update it.  To get your bot running, you need to manually type `make ecs_start` from your laptop, from either a branch named *`-master` or *`-wip` depending on whether you want to start the production or work-in-progress instance of your chatbot.

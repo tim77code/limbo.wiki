@@ -58,18 +58,64 @@ Once you create this local clone, change your working directory to be the root o
 
     ```cd limbo-personal```
 
-The rest of these instructions assume that this directory is your working directory.  Finally, we suggest that you add the class repo as the "upstream" of your local copy:
+The rest of these instructions assume that this directory is your working directory.
+
+Finally, we suggest that you add the class repo as the "upstream" of your local copy:
 
     ```git remote add upstream https://github.com/tim77code/limbo.git```
 
 
-
-
 # Build and test Limbo
 
-At this point you're ready to locally build and test your fork of Limbo.  We've created a number of `make` targets to simplify the procedure for you (see [this document](How-to-build,-test,-and-deploy) for more info).  To build
+At this point you're ready to locally build and test your fork of Limbo.  We've created a number of `make` targets to simplify the procedure for you.  All build and test (and deploy) operations are performed by running `make` against the targets defined herein.  These targets, in turn, use Docker to perform all actions.  By performing all actions in Docker, we minimize the system requirements on your dev machine (all you need is Make and Docker), and also we ensure that the build and test environment on your development machine agrees with the build and test environment in our continuous integration and deployment system.
+
+Note that our `Makefile` defines many more targets than the few listed below.  These were inherited from the upstream [llimllib](https://github.com/llimllib/limbo) project.  We decided to add to the upstream file rather than completely change it.
+
+## Build
+
+To build Limbo, you simply run
+
+```
+make docker_build
+```
+
+This builds two Docker images - `tim77/limbo-test` and `tim77/limbo`.  This command doesn't publish the images - they remain local for now.  The first run of `make docker_build` will take several minutes, because Docker will have to download and build a number of basic layers.  Fortunately, Docker caches these layers, so subsequent builds go much faster.
+
+## Test
+
+To test the local build, run
+
+```
+make docker_test
+```
+
+This command generates progress output about the test files and test cases it's running.  When testing is done, it prints a test-coverage reports and then a concluding line that looks like this:
+
+```
+========================== 67 passed in 18.03 seconds ==========================
+```
+
 
 # Run Limbo locally
+
+You can run your Limbo Slackbot locally on your laptop, which facilitates _ad hoc_ testing.  To do so, you have to set the `SLACK_TOKEN` environment variable.  If you created the `iap_secrets` file mentioned above, then you can do this as follows:
+
+```
+source <path>/iap_file
+export SLACK_TOKEN=$MASTER_SLACK_TOKEN
+```
+With the `SLACK_TOKEN` set, you can start your Slackbot using `make`:
+
+```
+make docker_run
+```
+
+TODO: describe what's happening, and give some ideas for how to test.
+
+If your 'bot appears in your Slack client, it's running successfully.  (If you don't see it, make sure you're in the right team before concluding something went wrong.)  If your 'bot doesn't start correctly, type `docker ps -l` to get the name Docker assigned to it, and type `docker logs NAME` to see diagnostic output.  (The command `docker export -o FILE NAME` is also sometimes helpful for debugging.)
+
+`make docker_run` does not detach the container from your shell process, so the shell will wait for the process to end.  You can hit control-C to kill the container when you're done with your _ad hoc_ testing.  If you detach the process into the background, you can kill it by typing `make docker_stop` (but look at the logic of that command closely if you have multiple Docker containers running at the same time to make sure it doesn't kill a container you don't want killed).
+
 
 # AWS account
 

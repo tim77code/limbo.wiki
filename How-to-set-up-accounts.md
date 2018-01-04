@@ -37,6 +37,7 @@ This document describes how to work with 6.S188 instructors to set up the accoun
    * Click on the name of your repo, which should be: ```<username>/limbo```
    * Click on the "More Options" button on the upper right corner of the Travis CI repo page and then select "Settings."
    * Enter the same environment variables listed in the ```iap-secrets``` file above in the "Environment Variables" section of the page.  For each variable, enter the variable name (the string before the equal sign) in the "Name" box, and enter the secret (the string after the equal sign) in the value box.  Ensure that the "Display value in build log" is set to OFF for all of your credentials.  (OFF is the default.). Then, hit the Add button.
+   * A more detailed version of these instructions, with screenshots, [is provided here](Configuring-TravisCI).
 
 
  

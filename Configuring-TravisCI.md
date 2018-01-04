@@ -27,7 +27,11 @@ When you log into Travis for the first time, you are taken to the following GitH
 
 ![](images/travis-github-authorize.png)
 
-The arrow is there to emphasize that this is a GitHub page, not a Travis page.  In going to this page, Travis has asked GitHub for privileges to checkout repositories, set Webhooks for event notifications, and for other permissions.  GitHub, in turn, is asking your permission to grant those privileges in the page above.  You give that permission by clicking "Authorize travis-ci."  When you do that, you are brought back to your Travis home page:
+The arrow is there to emphasize that this is a GitHub page, not a Travis page.  In going to this page, Travis has asked GitHub for privileges to checkout repositories, set Webhooks for event notifications, and for other permissions.  GitHub, in turn, is asking your permission to grant those privileges in the page above.
+
+You give that permission by clicking "Authorize travis-ci."  As we'll cover in our security discussion, you should not fall into the habit of granting such permissions lightly.  Look at these permissions and make sure you understand them.  Do a little Web searching on Travis to see if they are a legit company.  If you are okay with granting these permissions, go ahead and click the button.  If you don't understand or are _not_ okay with granting these permissions, then talk to an instructor.
+
+If you grant the permissions, you are brought back to your Travis home page:
 
 ![](images/travis-profile-link.png)
 

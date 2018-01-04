@@ -1,6 +1,4 @@
-Welcome to 6.S188 Wiki.
-
-Pages for students:
+Welcome to the 6.S188 Wiki.
 
 * [Setup your Macbook](How-to-set-up-a-MacBook)
 * [Create accounts](hHow-to-set-up-accounts)

@@ -123,12 +123,37 @@ If your 'bot appears in your Slack client, it's running successfully.  (If you d
    * After you log into AWS for the first time, click on "Services" and then "IAM."  You might need to enter "IAM" into the search box to find the service.
    * Search IAM for your username, either by using the IAM search box or by clicking on Users and finding your username.
    * Click on "Security Credentials" and "Create access key."  Add the credentials to the same file `iap-secrets` file you used for your AWS credentials.  It should now look something like this:
-      ```
+
       $ cat <some_path>/iap-secrets
       export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM
-      export WIP_SLACK_TOKEN=xoxb-283347280361-Br9QzxLCm283rWpgARnSYH8 
       export AWS_ACCESS_KEY_ID=AKIAJWEHIFHQHE76OCFA
       export AWS_SECRET_ACCESS_KEY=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
-      ```
 
 # Deploy Limbo to the cloud
+
+Our Chatbots are intended to be reliable, always-on services.  As such, while it's convenient to test them from our local machines, they need to be pushed to the cloud to be available 24x7.
+
+For 6.S188, we're using [AWS Elastic Container Service](https://aws.amazon.com/ecs/) (ECS) to host our Chatbots.  Our `Makefile` contains targets you can use to start, update, and stop your Chatbot in ECS.  These targets require that the environment variables `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MASTER_SLACK_TOKEN`, and `WIP_SLACK_TOKEN` are defined in your environment.  At this point you should be able to define those variables by typing `source iap-secrets`.
+
+As a pre-condition to running your 'bot in ECS, you need to create a repository in our AWS Elastic Docker Registry (ECR) to hold your 'bot's images.  You do this by running:
+
+```
+make ecr_repo
+```
+
+This uses your GitHub account name as the name of your ECR repository.  Once that repository has been created, you can run
+
+```
+make ecs_start
+```
+
+to start your 'bot.  This target does nothing unless your current git branch whose name ends with `master`.  If you run `make ecs_start` on a branch that ends with `master`, it will publish your local `tim77/limbo:latest` image as `tim77/<GITHUBNAME>:master` in ECR.  It will then start your Chatbot in ECS (under the service name `<GITHUBNAME>-master`), using `MASTER_SLACK_TOKEN`.  Because `MASTER_SLACK_TOKEN` is used, the 'bot should appear in the `tim77` Slack team (i.e., the production team).
+
+Finally, run
+
+```
+make ecs_update
+make ecs_stop
+```
+
+to update and stop your 'bot, respectively.  As with `ecs_start`, these commands only interact with ECS when they are executed from a Git branch whose name ense with `master` and do nothing on other branches.

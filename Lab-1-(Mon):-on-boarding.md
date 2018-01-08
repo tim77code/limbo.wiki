@@ -110,14 +110,26 @@ With the `SLACK_TOKEN` set, you can start your Slackbot using `make`:
 make docker_run
 ```
 
-TODO: describe what's happening, and give some ideas for how to test.
+When you type the above command, your version of Limbo is started in a process local to your laptop.  It uses your `SLACK_TOKEN` to log into Slack's API and starts to listen for messages.  In the Slack UI, make sure you are looking at the `tim77` team:
 
-If your 'bot appears in your Slack client, it's running successfully.  (If you don't see it, make sure you're in the right team before concluding something went wrong.)  If your 'bot doesn't start correctly, type `docker ps -l` to get the name Docker assigned to it, and type `docker logs NAME` to see diagnostic output.  (The command `docker export -o FILE NAME` is also sometimes helpful for debugging.)
+![](images/slack-main.png)
+
+you may see the name of your Slackbot appear in the "Apps" section, with a green circle next to it (e.g., the way `limbo-travisci` appears in this screenshot).  Be warned, however, that it doesn't _always_ show up, so looking for it to appear here is not a reliable way of determining if it's running.
+
+Instead, press the `+` sign that appears next to "Direct Messages" (circled in red above).  This will bring you to the following modal dialog:
+
+![](images/slack-direct.png)
+
+Type the name of your Slackbot here, and then hit the "Go" button, and then start interacting with your Slackbot.  As a start, you might type `!help` to see what you can do with your Slackbot.  As a slightly more elaborate smoke test, you might type '!calc 2+2` and make sure you get a proper response.
+
+If your 'bot doesn't start correctly, type `docker ps -l` to get the name Docker assigned to it, and type `docker logs NAME` to see diagnostic output.  (The command `docker export -o FILE NAME` is also sometimes helpful for debugging.)
 
 `make docker_run` does not detach the container from your shell process, so the shell will wait for the process to end.  You can hit control-C to kill the container when you're done with your _ad hoc_ testing.  If you detach the process into the background, you can kill it by typing `make docker_stop` (but look at the logic of that command closely if you have multiple Docker containers running at the same time to make sure it doesn't kill a container you don't want killed).
 
 
 # AWS account
+
+Ultimately, we want your Slackbot to run in the cloud, not on your laptop.  To do that, you will need AWS credentials:
 
    * Your instructor will create an Amazon Web Services (AWS) Identity and Access Management (IAM) account for you.  When the account is created, you will receive an email telling you how to log into your account.  Separately, your instructor will give you a password to use to [log into AWS](https://tim77-dev.signin.aws.amazon.com/console).
    * After you log into AWS for the first time, click on "Services" and then "IAM."  You might need to enter "IAM" into the search box to find the service.

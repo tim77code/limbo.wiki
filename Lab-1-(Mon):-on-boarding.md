@@ -164,7 +164,6 @@ to start your 'bot.  This target does nothing unless your current git branch who
 Finally, run
 
 ```
-make ecs_update
 make ecs_stop
 ```
 

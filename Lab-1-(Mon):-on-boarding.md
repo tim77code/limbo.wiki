@@ -44,7 +44,7 @@ At this point you'll need to configure your laptop with the development tools ne
 
 The next step is to create a local clone of the fork of Limbo you made earlier.  First, make a directory for the source code if you don't have one.  For example:
 
-    ```mkdir ~/src ; cd ~/src```
+    mkdir ~/src ; cd ~/src
 
 Next, you need to find the address of your fork.  The following screenshot indicates where you can find that address:
 
@@ -52,17 +52,17 @@ Next, you need to find the address of your fork.  The following screenshot indic
 
 (Make sure the repository indicated by the red arrow above is _your_ fork of `tim77code/limbo`.)  We suggest using SSH rather than HTTPS addresses, but that's your call.  Use the address indicated by the pull-down to create a clone using the Git command line tool:
 
-    ```git clone git@github.com:<git-username>/limbo.git limbo-personal```
+    git clone git@github.com:<git-username>/limbo.git limbo-personal
 
 Once you create this local clone, change your working directory to be the root of the resulting directory:
 
-    ```cd limbo-personal```
+    cd limbo-personal
 
 The rest of these instructions assume that this directory is your working directory.
 
 Finally, we suggest that you add the class repo as the "upstream" of your local copy:
 
-    ```git remote add upstream https://github.com/tim77code/limbo.git```
+    git remote add upstream https://github.com/tim77code/limbo.git
 
 
 # Build and test Limbo

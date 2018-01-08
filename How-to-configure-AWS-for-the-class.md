@@ -25,13 +25,13 @@ I've tried creating a cluster from both the ECS Web UI in the AWS console, and f
 
 The following worked (with the right AWS keys installed in my environment):
 ```
-ecs-cli up --region us-east-1 -c limbo --keypair tim77ecs --capability-iam --image-id ami-fad25980 --size 2 --instance-type t2.medium
+ecs-cli up --region us-east-1 -c limbo --capability-iam --image-id ami-fad25980 --size 2 --instance-type t2.medium
 ```
 Note the explicit reference to the image id (`ami-fad25980`).  This is the latest ECS-optimized image for `us-east-1` published by AWS as of 12/18/2017 (see http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html).  (Interestingly, the instances created by the Web UI used this latest image -- but those instances were left out of the cluster.)
 
 Scaling the cluster:
 ```
-ecs-cli scale --region us-east-1 -c limbo --keypair tim77ecs --capability-iam --size 4
+ecs-cli scale --region us-east-1 -c limbo --capability-iam --size 4
 ```
 
 Destroying the cluster is straightforward:

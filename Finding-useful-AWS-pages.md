@@ -1,4 +1,12 @@
-The Amazon Web Services offers _many_ IaaS services, which makes its console difficult to navigate, especially for beginners.  For this course, there are three main pages of interest to students: This page shows how to get to them.
+The Amazon Web Services offers _many_ IaaS services, which makes its console difficult to navigate, especially for beginners.  For this course, there are three main pages of interest to students:
+
+* IAM
+* Elastic Container Service
+* CloudWatch
+
+This wiki page shows how to get to them.
+
+# Getting started
 
 To start from scratch, goto [https://aws.amazon.com/](https://aws.amazon.com/).  In the upper-right corner, you will see a button that says "Sign In to the Console."  Click that button and sign in to the `tim77-dev` AWS Account alias using the IAM credentials that you should've received from the class instructors.  This will bring you to a page that looks like:
 

@@ -19,7 +19,7 @@ We have written an [introduction to Slack](https://github.com/tim77code/limbo/wi
 Our first order of on-boarding business is to get everyone started with Slack, so we can use Slack to help each other throughout the day and the course.  (Post requests for help into the `#help` channel.)
 
    * An instructor will send you email or a URL that will let you log into tim77, the Slack organization we created for this course.
-   * An instructor will provide you with Slackbot credentials which will allow your Limbo-based Slackbot to use the Slackbot API to interact with this Slack organization.
+   * You can create credentials for your Slackbot by going to [this page](https://tim77.slack.com/apps/new/A0F7YS25R-bots).
    * Save these credentials in a file called `iap-secrets` on your laptop for subsequent configuration steps.  The file should look something like this (the `export` part is important):
       ```
       $ cat <some_path>/iap-secrets

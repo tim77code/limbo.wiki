@@ -2,7 +2,7 @@ The Amazon Web Services offers _many_ IaaS services, which makes its console dif
 
 To start from scratch, goto [https://aws.amazon.com/](https://aws.amazon.com/).  In the upper-right corner, you will see a button that says "Sign In to the Console."  Click that button and sign in to the `tim77-dev` AWS Account alias using the IAM credentials that you should've received from the class instructors.  This will bring you to a page that looks like:
 
-![](images/aws-console-after-loging.png)
+![](images/aws-console-after-signin.png)
 
 In the upper-left of the page, underlined in red, is a pull-down menu that allows you to navigate to the service-specific console of all of the AWS services.  This menu appears on _every_ AWS console page and is your main tool for navigating among all parts of AWS.  Here is what that menu looks like
 
@@ -30,7 +30,7 @@ Find your name in the list, click it, and you'll get to a user detail page that 
 
 ![](images/iam-user-detail.png)
 
-This screenshot has a number of arrows pointing to features of particular interest.  From top to bottom:
+Note that in this screenshot, we've navigated to the "Security credentials" tab, which is the only tab with information that you can change as students.  This screenshot has a number of arrows pointing to features of particular interest.  From top to bottom:
 
 * *Password:* this is where you go to change your password.
 

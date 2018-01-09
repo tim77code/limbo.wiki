@@ -131,10 +131,11 @@ If your 'bot doesn't start correctly, type `docker ps -l` to get the name Docker
 
 Ultimately, we want your Slackbot to run in the cloud, not on your laptop.  To do that, you will need AWS credentials:
 
-   * Your instructor will create an Amazon Web Services (AWS) Identity and Access Management (IAM) account for you.  When the account is created, you will receive an email telling you how to log into your account.  Separately, your instructor will give you a password to use to [log into AWS](https://tim77-dev.signin.aws.amazon.com/console).
-   * After you log into AWS for the first time, click on "Services" and then "IAM."  You might need to enter "IAM" into the search box to find the service.
+   * Your instructor will create an Amazon Web Services (AWS) Identity and Access Management (IAM) account for you.  When the account is created, you will receive an email telling you your username and password for the [IAM console](https://tim77-dev.signin.aws.amazon.com/console).
+   * You'll need to change your password when you first sigh in.
+   * After you sign into AWS for the first time, click on "Services" and then "IAM."  You might need to enter "IAM" into the search box to find the service.
    * Search IAM for your username, either by using the IAM search box or by clicking on Users and finding your username.
-   * Click on "Security Credentials" and "Create access key."  Add the credentials to the same file `iap-secrets` file you used for your AWS credentials.  It should now look something like this:
+   * Click on the "Security Credentials" tab.  You will see that an AWS Access Key has already been created for you.  However, you won't be able to recover the secret part of that key, so just delete it.  To get an access key you can actually use, click the "Create access key" button.  Follow the directions for obtaining the key and add the credentials to the same file `iap-secrets` file you used for your AWS credentials.  It should now look something like this:
 
       $ cat <some_path>/iap-secrets
       export MASTER_SLACK_TOKEN=xoxb-98861257209-83vaWqDDnVXElHdwPrRLNM

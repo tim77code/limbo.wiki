@@ -37,7 +37,7 @@ If you grant the permissions, you are brought back to your Travis home page:
 
 Along the left will be all the public repositories you have in your account (the user in this case has only two).  
 
-The next step is to enable builds for your Limbo directory.  To do that, you need to go to your profile page, which you can do by clicking your user name (circled in red in the above screen shot).
+The next step is to enable builds for your Limbo fork.  To do that, you need to go to your profile page, which you can do by clicking your user name (circled in red in the above screen shot).
 
 
 # Enable builds for your fork of Limbo
@@ -46,16 +46,16 @@ Your profile page will look something like this:
 
 ![](images/travis-on-switch.png)
 
-For each of your repositories, you'll see a "light switch" indicating whether or not builds are enabled for that repository.  Find the switch for the Limbo repository (circled in red above) and click it to enable builds.  The screen will then look something like this:
+For each of your repositories, you'll see a "light switch" indicating whether or not builds are enabled for that repository.  Find the Travis switch for the repository of your Limbo fork (circled in red above) and click it to enable builds.  The screen will then look something like this:
 
 ![](images/travis-goto-settings.png)
 
-Once builds are enabled, you need to configure the environment for the build.  You do this on the settings page for the Limbo repository, which you can get to by clicking the "gear" circled in red.
+Once builds are enabled, you need to configure the environment for the build.  You do this on the Travis settings page for the Limbo repository, which you can get to by clicking the "gear" circled in red.
 
 
 # Setup the environment variables needed to run the build
 
-The settings page for your Limbo repository looks something like this:
+The Travis settings page for your Limbo repository looks something like this:
 
 ![](images/travis-settings-page.png)
 
@@ -63,15 +63,15 @@ The red arrow points to where you need to enter the environment variables for yo
 
 ![](images/travis-settings-set.png)
 
-You are now ready to trigger a build.  To do that, go to the homepage for the Limbo project, which you can do by clicking the link circled in red at the top of the above screen shot.
+You are now ready to trigger a build.  To do that, go to the Travis homepage for the Limbo repository, which you can do by clicking the link circled in red at the top of the above screen shot.
 
 # Trigger an initial build to make sure everything is working
 
-In the homepage for the Limbo project, you will see there are no builds:
+In the Travis homepage for the Limbo repository, you will see there are no builds:
 
 ![](images/travis-trigger-build.png)
 
-To test your Limbo configuration, you should launch a build manually.  You can do that by selecting the "Trigger build" item from the "More options" menu on the right side of the page (circled in red in the above screen shot).  When you do that, the following modal dialog will appear:
+To test your Travis Limbo configuration, you should launch a build manually.  You can do that by selecting the "Trigger build" item from the "More options" menu on the right side of the page (circled in red in the above screen shot).  When you do that, the following modal dialog will appear:
 
 ![](images/travis-trigger-build-modal.png)
 
@@ -79,21 +79,8 @@ You don't need to fill in this dialog, you just need to click the "Trigger custo
 
 ![](images/travis-build-started.png)
 
-Over time, the build should finish successfully and turn "green."  At this point, the build page will look something like this:
+Over time (10-15 minutes), the build should finish successfully and turn "green."  At this point, the build page will look something like this:
 
 ![](images/travis-success.png)
 
 If the build fails, make sure that you have created the ECR Repository for your Docker image.  Also, make sure that your environment variables were entered correctly.
-
-
-# Trigger a build by pushing changes
-
-Now that Travis is running, you will trigger a build every time you push a change to GitHub.  You should experiment with this capability.  Also, our build scripts are designed such that, if you push to a branch whose name ends with `-master`, Travis will update the ECS _production_ service for your Chatbot.  If you push to a branch whose name ends with `-wip`, Travis will update the ECS _work-in-progress_ service for your Chatbot.  If you push to branches whose name ends with neither `-master` or `-wip`, then travis will build and test your code, but it will not deploy it.
-
-Look carefully for a line above 5-6 up from the bottom of the build log that says the following:
-
-```
-Service not running, so not pushing an update.
-```
-
-(An example can be found [here](https://travis-ci.org/tim77code/limbo/builds/324906392).)  Our Travis deployment script will  not _start_ a Limbo chatbot in ECS, it will only _update_ one if it's already running.  If you see the message above on a branch named `-master` or `-wip`, this means your bot was not running when Travis was ready to update it.  To get your bot running, you need to manually type `make ecs_start` from your laptop, from either a branch named *`-master` or *`-wip` depending on whether you want to start the production or work-in-progress instance of your chatbot.

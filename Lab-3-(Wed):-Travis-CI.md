@@ -1,6 +1,6 @@
 In this lab we will configure TravisCI and watch it do builds and deploys.
 
-1. Configure Travis as [described in this document](Configureing-TravisCI).
+1. Configure Travis as [described in this document](Configuring-TravisCI).
 
 1. In your git fork of Limbo, make a branch off of `master` called `lab3`.  Push this branch to GitHub and check that TravisCI can successfully build and test it.  As this build illustrates, our Travis configuration will ordinarily only build and test Limbo, it will not deploy it.  However, when Travis detects a change to a branch whose name ends with `master`, then it will build, test, _and deploy_ that branch.  Let's see that in action:
 

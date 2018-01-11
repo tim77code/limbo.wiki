@@ -122,17 +122,11 @@ Let's push this change to GitHub, so it can be built and deployed by Travis.  Be
 
 (This will probably deploy an old version of your Slackbot, but that's okay: when you push our changes to GitHub, the changes will be deployed by Travis.)
 
-Next, to test that the AWS environment variables are really no longer needed, delete them from your Travis configuration.  To do this, go to the Travis homepage for your Limbo repo, go to the `More options` menu on the right-side of the page (upper-half of page, but not at the very top).  Select the `Settings` option, and you should see something like this:
-
-![](images/travis-settings-set.png)
-
-Delete the environment variables entries for `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
-
 Now let's push the changes to GitHub, so they can be built and deployed by Travis:
 
     git push origin no-aws-tokens-master
 
-Check to see that Travis builds and deploys this change and that your Slackbot is running as expected.
+Check to see that Travis builds and deploys this change and that your Slackbot is running as expected.  Then, go into the ECS Web console, go into the details of your Task's container and confirm that the `AWS_*` environment variables have no longer been exported into your container.
 
 (If you want to test this change locally by doing `make ecs_start` from your laptop, rather than using TravisCI to deploy the change, be sure to run `make docker_build` -- and `make docker_test` for good measure -- before running `make ecs_start`.)
 

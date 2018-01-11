@@ -134,6 +134,9 @@ Now let's push the changes to GitHub, so they can be built and deployed by Travi
 
 Check to see that Travis builds and deploys this change and that your Slackbot is running as expected.
 
+(If you want to test this change locally by doing `make ecs_start` from your laptop, rather than using TravisCI to deploy the change, be sure to run `make docker_build` -- and `make docker_test` for good measure -- before running `make ecs_start`.)
+
+
 ## MASTER_SLACK_TOKEN: exercise for the reader
 
 We've eliminated the AWS secret from our ECS Task environments, but the Slack tokens remain.  We've filed this additional step as [GitHub Issue #43](https://github.com/tim77code/limbo/issues/43).

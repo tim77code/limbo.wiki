@@ -122,7 +122,11 @@ Let's push this change to GitHub, so it can be built and deployed by Travis.  Be
 
 (This will probably deploy an old version of your Slackbot, but that's okay: when you push our changes to GitHub, the changes will be deployed by Travis.)
 
-Next, to test that the AWS environment variables are really no longer needed, delete them from your Travis configuration.  To do this, go to the Travis homepage for your Limbo repo, go to the `More options` menu on the right-side of the page (upper-half of page, but not at the very top).  Select the `Settings` option.  Scroll to the environment variables section and delete the entries for `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+Next, to test that the AWS environment variables are really no longer needed, delete them from your Travis configuration.  To do this, go to the Travis homepage for your Limbo repo, go to the `More options` menu on the right-side of the page (upper-half of page, but not at the very top).  Select the `Settings` option, and you should see something like this:
+
+![](images/travis-settings-set.png)
+
+Delete the environment variables entries for `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
 
 Now let's push the changes to GitHub, so they can be built and deployed by Travis:
 

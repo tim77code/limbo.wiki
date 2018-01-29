@@ -59,7 +59,7 @@ The Travis settings page for your Limbo repository looks something like this:
 
 ![](images/travis-settings-page.png)
 
-The red arrow points to where you need to enter the environment variables for your build.  If you followed the instructions in on [this page](How-to-set-up-accounts), then the environment variables you need will be stored in a file named `iap-secrets`.  As you enter these values, ensure that the "Display value in build log" is set to OFF for all of your credentials (OFF is the default). After you enter those variables, your settings page will look something like this:
+The red arrow points to where you need to enter the environment variables for your build.  If you followed the instructions in on [this page](How-to-set-up-accounts), then the environment variables you need will be stored in a file named `.env`.  As you enter these values, ensure that the "Display value in build log" is set to OFF for all of your credentials (OFF is the default). After you enter those variables, your settings page will look something like this:
 
 ![](images/travis-settings-set.png)
 

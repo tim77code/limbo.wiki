@@ -1,6 +1,6 @@
 Welcome to the 6.S188 Wiki.
 
-* [Setup your Macbook](How-to-set-up-a-MacBook)
-* [Create accounts](How-to-set-up-accounts)
-* [Build, test, and deploy from laptop](How-to-build,-test,-and-deploy)
-* [Build, test, and deploy from Travis](Configuring-TravisCI)
+* [Lab 1: On Boarding](Lab-1-(Mon):-on-boarding)
+* (Lab 2 is an in-class exercise with no written pre-instructions.)
+* [Lab 3: TravisCI](Lab-3-(Wed):-Travis-CI)
+* [Lab 4: Improving secret handling](Lab-4-(Thu):-Improving-Secret-Handling)

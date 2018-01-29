@@ -4,7 +4,7 @@ By the end of this lab, everybody should be able to build, test, and run their L
 
 We will use your name@mit.edu email address to communicate with you, and we will use the name part of that address as your username for AWS, Slack, etc. (If you don't have an @mit.edu address, we'll figure out what to do with you live during the class.)
 
-The following diagram illustrates the on-boarding steps (TODO: UPDATE DIAGRAM TO ELIMINATE MAKE):
+The following diagram illustrates the on-boarding steps:
 
 ![](images/on-boarding.png)
 

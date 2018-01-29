@@ -1,6 +1,6 @@
 ## Welcome!
 
-This document describes how to set up a MacBook so that it can be used for limbo development and deployment.  It essentially provides the MacBook-specific prerequisites for document titled [How to build, test, and deploy](https://github.com/tim77code/limbo/wiki/How-to-build,-test,-and-deploy).  See the build/test/deploy document for a description of the intended audience for this document.  See the [account set-up](https://github.com/tim77code/limbo/wiki/How-to-set-up-accounts)  document for generic prerequisites.
+This document describes how to install onto your MacBook the software needed to perform the labs in this class.  We have purposefully kept the number of tools to a minimum: you'll need Git to load the source code onto your MacBook, and Docker to build, test, run, and ultimately deploy Limbo.
 
 ## Installing Docker
 
@@ -27,14 +27,14 @@ This document describes how to set up a MacBook so that it can be used for limbo
 * Enter your password on the next window and hit the blue button (which may or may not say "OK" or "Confirm" on it).
 * Wait until the Docker watch whale lights up in the menu bar and you see the "Docker is now up and running!" message.  You do not need to click the "Sign in / Create a Docker ID" button.  Click the Docker watch whale in the menu bar a couple of times to clear the status window on your screen.
 
-## Installing command-line developer tools (e.g. make)
+## Installing command-line developer tools, which includes Git
 
-* In a terminal window, run this command: ```make -v```
+* In a terminal window, run this command: ```git --version```
 
-If you see a banner that starts with something like this, then you're ready to go: ```GNU Make 3.81```
+If you see a banner that starts with something like this, then you're ready to go: ```git version 2.15.0```
 
 Otherwise, you will likely see this response: ```xcode-select: note: no developer tools were found at '/Applications/Xcode.app', requesting install. Choose an option in the dialog to download the command line developer tools.```
 
-You should also see a dialog box that says, 'The "make" command requires the command line developer tools.  Would you like to install the tools now?'  Click the "Install" button.  Then click on the license agreement "Agree" button.  Then, wait for the software installation process to complete.
+You should also see a dialog box that says, 'The "Git" command requires the command line developer tools.  Would you like to install the tools now?'  Click the "Install" button.  Then click on the license agreement "Agree" button.  Then, wait for the software installation process to complete.
 
-Try running ```make -v``` again.  If it works, say something like "Thanks, [rms](https://stallman.org/)" or "[GNU](https://www.gnu.org/gnu/gnu-history.en.html)'s Not Unix" and go to the next step.  Otherwise, ask for help from an instructor or another student.
+Try running ```git --version``` again.  If not, ask for help from an instructor or another student.

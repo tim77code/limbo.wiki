@@ -14,7 +14,7 @@ Let's walk through the above diagram by swimlane.
 
 # Laptop configuration
 
-Ensure your laptop has Docker and Git installed, the tools you'll need to complete this (and the other) lab(s).  For Mac laptops, we see [these instructions](How-to-set-up-a-MacBook).  TODO: instructions for Windows.
+Ensure your laptop has Docker and Git installed, the tools you'll need to complete this (and the other) lab(s).  For Mac laptops, see [these instructions](How-to-set-up-a-MacBook).  For Windows PCs, see [these instructions](How-to-set-up-a-Windows-PC).
 
 
 # GitHub

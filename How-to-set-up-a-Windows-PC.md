@@ -1,5 +1,3 @@
-# Under construction by David Chaiken
-
 ## Welcome!
 
 This document describes how to install the software needed to perform the labs in this class on a Windows personal computer.  We have purposefully kept the number of tools to a minimum: you'll need Git to load the source code onto your PC, and Docker to build, test, run, and ultimately deploy Limbo.

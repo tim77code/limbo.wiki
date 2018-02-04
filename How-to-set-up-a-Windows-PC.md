@@ -39,17 +39,20 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 * In your browser, open the [Downloading git](https://git-scm.com/download/win) web page.
 * The git installer will start downloading automatically.  Select "Run" when Windows asks what you want to do with the installer executable.
 * Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
-* When the installer starts, select "Next" on the dialog box that shows the GNU General Public License.
-* Select "Next" to accept the default Destination Location.
-* Select "Next" to accept the default Components.
-* Select "Next" to accept the default Start Menu Folder.
-* Select your preferred default editor, and then "Next."
-* Select "Next" to Use Git from the Windows Command Prompt.
-* Select "Next" to Use the OpenSSL library.
-* Select "Next" to Checkout Windows-style, commit Unix-style line endings.
-* Select "Use Windows' default console window" and then select "Next."
-* Do not modify the extra options, and select "Install."
-
+* Follow the following steps in the installer window:
+  * Hit "Next" on the dialog box that shows the GNU General Public License.
+  * Hit "Next" to accept the default Destination Location.
+  * Hit "Next" to accept the default Components.
+  * Hit "Next" to accept the default Start Menu Folder.
+  * Select your preferred default editor, and then hit "Next."
+  * Hit "Next" to Use Git from the Windows Command Prompt.
+  * Hit "Next" to Use the OpenSSL library.
+  * Hit "Next" to Checkout Windows-style, commit Unix-style line endings.
+  * Select "Use Windows' default console window" and then hit "Next."
+  * Do not modify the extra options, and hit "Install."
+  * Wait for the installation to complete.
+  * Unselect "View Release Notes."
+  * Hit "Finish."
 If you see a banner that starts with something like this, then you're ready to go: ```git version 2.15.0```
 
 Otherwise, you will likely see this response: ```xcode-select: note: no developer tools were found at '/Applications/Xcode.app', requesting install. Choose an option in the dialog to download the command line developer tools.```

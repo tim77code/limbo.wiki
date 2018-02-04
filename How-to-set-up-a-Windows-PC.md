@@ -20,13 +20,19 @@ This document describes how to install the software needed to perform the labs i
 * You may see a message that says, "Not enough memory to start Docker.  You are trying to start Docker but you don't have enough memory.  Free some memory of change your settings."  If you see this message:
   * Hit the OK button.
   * In the system tray on the bottom of the screen, find the Docker whale.  Do to the memory configuration problem, it will be red in color.
-  * Right click on the 
-* Double-click on the Applications icon.
-* Double-click on the Docker whale icon, and answer "Open" if you see a message that says, '"Docker" is an application downloaded from the Internet.  Are you sure you want to open it?'
-* Click "Next" on the Docker Welcome dialog box.
-* Hit "OK" on the dialog box that says "Docker needs privileged access."
-* Enter your password on the next window and hit the blue button (which may or may not say "OK" or "Confirm" on it).
-* Wait until the Docker watch whale lights up in the menu bar and you see the "Docker is now up and running!" message.  You do not need to click the "Sign in / Create a Docker ID" button.  Click the Docker watch whale in the menu bar a couple of times to clear the status window on your screen.
+  * Right click on the Docker whale and select the "Settings..." option.
+  * Click on the Advanced tab and move the memory slider from 2048MB to 1024MB.
+  * Hit the Apply button.
+  * You should see a message that says, "Docker is restarting.  This may take some time."
+* Watch the Docker whale icon in the system tray.  It should eventually stop moving.  When you hover over the icon, it should say, "Docker is running."
+* To confirm that Docker is running, open a Windows PowerShell.
+* Running ```docker ps``` and ```docker images``` should result in output that looks like this:
+```
+> > docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+> docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+```
 
 ## Installing command-line developer tools, which includes Git
 

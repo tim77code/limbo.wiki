@@ -50,6 +50,10 @@ Finally, we suggest that you add the class repo as the "upstream" of your local 
 
     git remote add upstream https://github.com/tim77code/limbo.git
 
+If this is your first time running git, you should run these commands, substituting your email address and name in the appropriate places:
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
 
 # Slack
 

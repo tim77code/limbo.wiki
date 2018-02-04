@@ -36,9 +36,13 @@ Next, you need to find the address of your fork.  The following screenshot indic
 
 ![](images/github-clone-limbo.png)
 
-(Make sure the repository indicated by the red arrow above is _your_ fork of `tim77code/limbo`.)  We suggest using SSH rather than HTTPS addresses, but that's your call.  Use the address indicated by the pull-down to create a clone using the Git command line tool:
+(Make sure the repository indicated by the red arrow above is _your_ fork of `tim77code/limbo`.)  We suggest using SSH rather than HTTPS addresses, especially for Mac users.  For Windows users who have not used ssh before, it's easier to use HTTPS.  Use the address indicated by the pull-down to create a clone using the Git command line tool:
 
     git clone git@github.com:<git-username>/limbo.git limbo-personal
+
+or
+
+    git clone https://github.com/<git-username>/limbo.git limbo-personal
 
 Once you create this local clone, change your working directory to be the root of the resulting directory:
 

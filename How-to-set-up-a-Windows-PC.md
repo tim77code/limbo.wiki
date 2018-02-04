@@ -6,7 +6,7 @@ This document describes how to install the software needed to perform the labs i
 
 ## Installing Docker
 
-* In your browser, open the [Download Docker for Mac](https://docs.docker.com/docker-for-mac/install/#download-docker-for-mac) web page and click on the "Get Docker for Mac (Stable)" box, which will download Docker.dmg.
+* In your browser, open the [Download Docker for Windows](https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows) web page and click on the "Get Docker for (Windows Stable)" box, which will download Docker.dmg.
 * In a terminal window, change directory to the location where Docker.dmg was downloaded, most likely: ```cd ~/Downloads```
 * Verify the checksum of the file.
   * Securely download [the checksum](https://download.docker.com/mac/stable/Docker.dmg.sha256sum): ```curl -O https://download.docker.com/mac/stable/Docker.dmg.sha256sum```

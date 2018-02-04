@@ -53,10 +53,11 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
   * Wait for the installation to complete.
   * Unselect "View Release Notes."
   * Hit "Finish."
-If you see a banner that starts with something like this, then you're ready to go: ```git version 2.15.0```
+* Close any open PowerShell windows, and open a new PowerShell window.
+* In PowerShell, run ```git --version``` and verify that the output looks something like this:
+```
+> git --version
+git version 2.16.1.windows.2
+```
 
-Otherwise, you will likely see this response: ```xcode-select: note: no developer tools were found at '/Applications/Xcode.app', requesting install. Choose an option in the dialog to download the command line developer tools.```
 
-You should also see a dialog box that says, 'The "Git" command requires the command line developer tools.  Would you like to install the tools now?'  Click the "Install" button.  Then click on the license agreement "Agree" button.  Then, wait for the software installation process to complete.
-
-Try running ```git --version``` again.  If not, ask for help from an instructor or another student.

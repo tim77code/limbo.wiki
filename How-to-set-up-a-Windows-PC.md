@@ -13,10 +13,14 @@ This document describes how to install the software needed to perform the labs i
 * After logging back into Windows, you should see a message that says, " Docker is starting... This will only take a few seconds."
 * You may then see a message that says, "Hyper-V and Containers features are not enabled.  Do you want to eanble them for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button.  If Windows does not restart automatically, restart manually.
 * You may then see a message that says, "Containers feature is not enabled.  Do you want to enable it for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button and wait for Windows to restart.  If Windows does not restart automatically, restart manually.
-* You may see a message that says, "Not enough memory to start Docker.  You are trying to start Docker but you don't have enough memory.  Free some memory of change your settings."  Hit the OK button.
 
 ## Starting Docker
 
+* Windows should start Docker automatically after the last restart in the installation process documented above.
+* You may see a message that says, "Not enough memory to start Docker.  You are trying to start Docker but you don't have enough memory.  Free some memory of change your settings."  If you see this message:
+  * Hit the OK button.
+  * In the system tray on the bottom of the screen, find the Docker whale.  Do to the memory configuration problem, it will be red in color.
+  * Right click on the 
 * Double-click on the Applications icon.
 * Double-click on the Docker whale icon, and answer "Open" if you see a message that says, '"Docker" is an application downloaded from the Internet.  Are you sure you want to open it?'
 * Click "Next" on the Docker Welcome dialog box.

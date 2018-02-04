@@ -5,7 +5,7 @@
 
 # Slack as collaboration tool
 
-Every student and instructor should use Slack as a team collaboration tool.  We will be using Slack as a collaboration tool in the class.  On the first day of class we will provision students into Slack.  Slack is intuitive to use, so we don't expect students to need much help even if they've never used Slack before.  However, there are [many Slack toturials](https://www.google.com/search?q=slack+tutorial) on the Web if a students wants to become more familiar with it.
+Every student and instructor should use Slack as a team collaboration tool.  We will be using Slack as a collaboration tool in the class.  On the first day of class we will provision students into Slack.  Slack is intuitive to use, so we don't expect students to need much help even if they've never used Slack before.  However, there are [many Slack tutorials](https://www.google.com/search?q=slack+tutorial) on the Web if a students wants to become more familiar with it.
 
 We have setup a Slack channel called `#help`.  The instructors will get notified of all messages sent to this channel.  During class and office hours, we will respond immediately; during other hours we will make a best effort.  We encourage all students to subscribe to this channel and to help their fellow students when the can do so.
 

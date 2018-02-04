@@ -6,9 +6,12 @@ This document describes how to install the software needed to perform the labs i
 
 ## Installing Docker
 
+* Before starting this installation, save all of your work because the process will log you out at least once and may require you to restart Windows.
 * In your browser, open the [Download Docker for Windows](https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows) web page and click on the "Get Docker for (Windows Stable)" box, which will download Docker for Windows Installer.exe.  If Windows asks what you want to do with this download, select Run.  You can also select "Save" and then run the installer after the download is complete.
 * Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
 * The installation process should result in a dialog box that provides the Docker for Windows version number and a message that says, "Installation succeeded."  Click the button that says "Close and log out."
+* After logging back into Windows, you should see a message that says, " Docker is starting... This will only take a few seconds."
+* You may then see a message that says, " Hyper-V and Containers features are not enabled.  Do you want to eanble them for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button.
 
 ## Starting Docker
 

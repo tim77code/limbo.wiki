@@ -28,7 +28,7 @@ This document describes how to install the software needed to perform the labs i
 * To confirm that Docker is running, open a Windows PowerShell.
 * Running ```docker ps``` and ```docker images``` should result in output that looks like this:
 ```
-> > docker ps
+> docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 > docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE

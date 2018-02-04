@@ -34,9 +34,21 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
 
-## Installing command-line developer tools, which includes Git
+## Installing git
 
-* In a terminal window, run this command: ```git --version```
+* In your browser, open the [Downloading git](https://git-scm.com/download/win) web page.
+* The git installer will start downloading automatically.  Select "Run" when Windows asks what you want to do with the installer executable.
+* Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
+* When the installer starts, select "Next" on the dialog box that shows the GNU General Public License.
+* Select "Next" to accept the default Destination Location.
+* Select "Next" to accept the default Components.
+* Select "Next" to accept the default Start Menu Folder.
+* Select your preferred default editor, and then "Next."
+* Select "Next" to Use Git from the Windows Command Prompt.
+* Select "Next" to Use the OpenSSL library.
+* Select "Next" to Checkout Windows-style, commit Unix-style line endings.
+* Select "Use Windows' default console window" and then select "Next."
+* Do not modify the extra options, and select "Install."
 
 If you see a banner that starts with something like this, then you're ready to go: ```git version 2.15.0```
 

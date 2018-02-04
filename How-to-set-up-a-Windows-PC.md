@@ -11,9 +11,9 @@ This document describes how to install the software needed to perform the labs i
 * Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
 * The installation process should result in a dialog box that provides the Docker for Windows version number and a message that says, "Installation succeeded."  Click the button that says "Close and log out."
 * After logging back into Windows, you should see a message that says, " Docker is starting... This will only take a few seconds."
-* You may then see a message that says, "Hyper-V and Containers features are not enabled.  Do you want to eanble them for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button.
-* If Windows does not restart automatically, restart manually.
-* You may then see a message that says, "Containers feature is not enabled.  Do you want to enable it for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button.
+* You may then see a message that says, "Hyper-V and Containers features are not enabled.  Do you want to eanble them for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button.  If Windows does not restart automatically, restart manually.
+* You may then see a message that says, "Containers feature is not enabled.  Do you want to enable it for Docker to be able to work properly?  Your computer will restart automatically."  Hit the Ok button and wait for Windows to restart.  If Windows does not restart automatically, restart manually.
+* You may see a message that says, "Not enough memory to start Docker.  You are trying to start Docker but you don't have enough memory.  Free some memory of change your settings."  Hit the OK button.
 
 ## Starting Docker
 

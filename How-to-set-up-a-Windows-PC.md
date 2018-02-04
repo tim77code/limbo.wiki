@@ -7,20 +7,8 @@ This document describes how to install the software needed to perform the labs i
 ## Installing Docker
 
 * In your browser, open the [Download Docker for Windows](https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows) web page and click on the "Get Docker for (Windows Stable)" box, which will download Docker for Windows Installer.exe.  If Windows asks what you want to do with this download, select Run.  You can also select "Save" and then run the installer after the download is complete.
-* Hit the ... button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
+* Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"
 * The installation process should result in a dialog box that provides the Docker for Windows version number and a message that says, "Installation succeeded."
-* In a terminal window, change directory to the location where Docker.dmg was downloaded, most likely: ```cd ~/Downloads```
-* Verify the checksum of the file.
-  * Securely download [the checksum](https://download.docker.com/mac/stable/Docker.dmg.sha256sum): ```curl -O https://download.docker.com/mac/stable/Docker.dmg.sha256sum```
-  * Verify the checksum: ```shasum -a 256 -c Docker.dmg.sha256sum``` The response should be: ```Docker.dmg: OK```
-* Open Docker.dmg by double-clicking on it or from the command line: ```open Docker.dmg```
-* Drag and drop the Docker icon onto the Applications icon.
-
-### Alternate instructions if you use [Homebrew](https://brew.sh/):
-
-* $ brew cask install docker
-* $ brew install docker
-* $ brew install docker-compose
 
 ## Starting Docker
 

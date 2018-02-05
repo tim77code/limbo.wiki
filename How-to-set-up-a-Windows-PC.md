@@ -4,6 +4,8 @@ This document describes how to install the software needed to perform the labs i
 
 ## Installing Docker
 
+Note that Docker requires Windows 10 Pro.  For more information, see the [What to know before you install](https://docs.docker.com/docker-for-windows/install/#what-to-know-before-you-install) on the Docker for Windows installation page.
+
 * Before starting this installation, save all of your work because the process will log you out at least once and may require you to restart Windows.
 * In your browser, open the [Download Docker for Windows](https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows) web page and click on the "Get Docker for (Windows Stable)" box, which will download Docker for Windows Installer.exe.  If Windows asks what you want to do with this download, select Run.  You can also select "Save" and then run the installer after the download is complete.
 * Hit the Yes button on the dialog box that says, "Do you want to allow this app to make changes to your device?"

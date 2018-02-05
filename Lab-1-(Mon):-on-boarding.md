@@ -115,6 +115,15 @@ dcr test
 ```
 In the rest of the write up, where we say to type `docker-compose run`, you can use this alias instead.
 
+On Windows, you can use [Set-Alias](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/set-alias):
+```
+> Set-Alias dc docker-compose
+```
+with this alias defined, you can run the test suite by typing:
+```
+dc run test
+```
+In the rest of the write up, where we say to type `docker-compose`, you can use this alias instead.
 # Run Limbo locally
 
 You can run your Limbo Slackbot locally on your laptop, which facilitates _ad hoc_ testing.  To do so, you have to set the `SLACK_TOKEN` environment variable defined in the `.env` file as discussed above.  (Alternatively, you can define `SLACK_TOKEN` in your environment, which will override the value in `.env`.)

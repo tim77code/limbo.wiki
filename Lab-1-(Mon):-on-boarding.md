@@ -107,11 +107,11 @@ Windows users: if you see tests failing with errors that say some thing like ```
 
 You will be typing `docker-compose run` quite often.  On Linux, to reduce the amount of typing, you can define an alias:
 ```
-alias dcr="docker-compose run"
+$ alias dcr="docker-compose run"
 ```
 with this alias defined, you can run the test suite by typing:
 ```
-dcr test
+$ dcr test
 ```
 In the rest of the write up, where we say to type `docker-compose run`, you can use this alias instead.
 
@@ -121,7 +121,7 @@ On Windows, you can use [Set-Alias](https://docs.microsoft.com/en-us/powershell/
 ```
 with this alias defined, you can run the test suite by typing:
 ```
-dc run test
+> dc run test
 ```
 In the rest of the write up, where we say to type `docker-compose`, you can use this alias instead.
 # Run Limbo locally

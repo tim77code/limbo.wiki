@@ -101,6 +101,8 @@ This command generates progress output about the test files and test cases it's 
 ========================== 64 passed in 16.38 seconds ==========================
 ```
 
+Windows users: if you see tests failing with errors that say some thing like ```/usr/bin/env: ‘python\r’: No such file or directory``` then you will need to run ```git config --global core.autocrlf input``` (as documented in the [Windows set up instructions](How-to-set-up-a-Windows-PC)), then delete the directory created by ```git clone```, and then run the above commands again starting with ```git clone```.  You will find that the ```docker-compose build``` step runs much faster on the second iteration, so you haven't lost much time.
+
 # (Optional) alias for `docker-compose run`
 
 You will be typing `docker-compose run` quite often.  On Linux, to reduce the amount of typing, you can define an alias:

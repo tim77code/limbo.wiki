@@ -61,5 +61,9 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 > git --version
 git version 2.16.1.windows.2
 ```
+* In PowerShell, run the following command to enable compatibility between Unix and Windows line endings.
+```
+> git config --global core.autocrlf input
+```
 
 

@@ -2,8 +2,15 @@ Welcome to the 6.S188 Wiki.
 
 # Background reading
 
-The following articles provide explain why we created this course and share some experiences we've had with Site Reliability:
-* TODO: Copy Blog posts over to here
+There is no required reading for this workshop.  However, we recommend the book [_Site Reliability Engineering_](https://landing.google.com/sre/book.html) (Beyer, Jones, Petoff, & Murphy) for in-depth coverage of the topics of the workshop.
+
+In addition, the following articles provide explain why we created this course and share some experiences we've had with Site Reliability:
+
+* [Why we created 6.S188](Why-we-created-6.S188)
+* [The Calculus of Service Availability](The-Calculus-of-Service-Availability)
+* [The Ambiguity of Service Availability](The-Ambiguity-of-Service-Availability)
+
+
 
 
 # Laboratories
@@ -22,3 +29,10 @@ Lab 2 is an in-class exercise with no written instructions.
 We prepared a record of the steps we took to configure AWS for the class:
 * [How to configure AWS for the class](How-to-configure-AWS-for-the-class)
 If you're interested in running a version of this workshop yourself, please write to us at `info` at `tim77.net` with any questions.
+
+
+# Acknowledgements
+
+We would like to thank Adam Berry, who was a tremendous sounding board for the creation of our labs.
+
+We would like to thank Amazon Web Services for providing support for our IAP workshop on site reliability engineering.  A significant part of the workshop’s lab will use AWS services that Amazon is sponsoring.

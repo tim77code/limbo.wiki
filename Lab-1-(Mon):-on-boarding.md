@@ -171,7 +171,6 @@ Ultimately, we want your Slackbot to run in the cloud, not on your laptop.  To d
 
 (On Windows machines, it's very important that carriage return characters are not accidentally inserted into this file!  Similarly, if you download you AWS tokens from Amazon in a CSV file, that CSV file will have carriage-return characters at the end of each line: Be careful not to accidentally copy those into your `.env` file.)
 
-
 # Deploy Limbo to the cloud
 
 Our Chatbots are intended to be reliable, always-on services.  As such, while it's convenient to test them from our local machines, they need to be pushed to the cloud to be available 24x7.
@@ -205,3 +204,7 @@ To stop your Slackbot, run:
 ```
 docker-compose run ecs stop
 ```
+
+# AWS Cheat Sheet
+
+For those new to AWS, we have prepared a [cheat sheet](Finding-useful-AWS-pages) for finding the most useful pages in the AWS Console.

@@ -1,5 +1,7 @@
 <p style="text-align:center;"> <img src="images/works-fine-in-dev.jpg"> </p>
 
+by Raymie Stata
+
 The education of computer scientists today focuses almost exclusively on upstream software development issues, with little exposure to how this upstream software is transformed from a bundle of bits into a secure, reliable, scalable software service. In 6.S188, our IAP workshop on Site Reliability Engineering, we aim to expose computer science students to the disciplines and practices for deploying and running Software-as-a-Service (SaaS) systems.
 
 Who are we? Why are we doing this? David Chaiken and I (Raymie Stata) have worked together many years building and running large SaaS systems, first at Yahoo!, where we were the Chief Architect and CTO, respectively, and more recently at Altiscale, as CTO and CEO, a startup that offered Apache Hadoop and Spark as a managed service. (David is now Chief Architect at Pinterest. I’m on sabbatical.)

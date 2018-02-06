@@ -27,7 +27,9 @@ Lab 2 is an in-class exercise with no written instructions.
 # For instructors
 
 We prepared a record of the steps we took to configure AWS for the class:
+
 * [How to configure AWS for the class](How-to-configure-AWS-for-the-class)
+
 If you're interested in running a version of this workshop yourself, please write to us at `info` at `tim77.net` with any questions.
 
 

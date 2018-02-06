@@ -65,5 +65,7 @@ git version 2.16.1.windows.2
 ```
 > git config --global core.autocrlf input
 ```
+## Installing WSL (Windows Subsystem for Linux)
 
-
+Although WSL is not strictly required for the labs, consider installing compatibility with Linux to make it easier to work with other students and to get help from instructors.  You can find the [instructions for installing WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) on the Microsoft documentation web site.
+ 

@@ -36,6 +36,17 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
 
+## Troubleshooting Docker
+
+If you see an error that looks like this during the labs:
+```
+An error occurred (InvalidSignatureException) when calling the CreateRepository operation: Signature expired: 20180206T123821Z is now earlier than 20180207T053403Z (20180207T054903Z - 15 min.)
+```
+there is likely clock skew in Docker, your Windows PC has been in sleep mode.  To restart Docker:
+* Right-click on the Docker whale in the system tray and select "Settings..."
+* Select the Reset tab.
+* Select the "Restart Docker..." option.
+
 ## Installing git
 
 * In your browser, open the [Downloading git](https://git-scm.com/download/win) web page.

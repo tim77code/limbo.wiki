@@ -1,4 +1,4 @@
-Welcome to the 6.S188 Wiki.
+Welcome to the 6.S188 Wiki (fka seoveriap.blog).
 
 # Background reading
 
